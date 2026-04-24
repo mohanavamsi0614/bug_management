@@ -1,0 +1,21 @@
+<div class="project-list-container">
+  <div class="header-actions">
+    <h2>Projects</h2>
+    <button class="btn" (click)="toggleForm()">+ New Project</button>
+  </div>
+
+  <div class="glass-panel form-panel" *ngIf="showForm">
+    <form [formGroup]="projectForm" (ngSubmit)="createProject()">
+      <input type="text" formControlName="name" class="input-field" placeholder="Project Name" required>
+      <textarea formControlName="description" class="input-field" placeholder="Project Description"></textarea>
+      <button type="submit" class="btn" [disabled]="!projectForm.valid">Create</button>
+    </form>
+  </div>
+
+  <div class="projects-grid">
+    <div class="glass-panel project-card" *ngFor="let project of projects" [routerLink]="['/board', project.id]">
+      <h3>{{ project.name }}</h3>
+      <p>{{ project.description }}</p>
+    </div>
+  </div>
+</div>
